@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Sameera Weds Naufil</title>
+    <meta property="og:title" content="Naufil Weds Sameera">
+    <meta property="og:description" content="Dawat-e-Walima, Sunday 17 January 2027">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Amiri&family=Jost:wght@400;500&family=Dancing+Script:wght@600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: #F6EFE2;
+            color: #3B2317;
+            font: 500 21px/1.45 'Cormorant Garamond', serif;
+            text-align: center;
+            overflow-x: hidden
+        }
+
+        body.lock {
+            overflow: hidden;
+            height: 100vh
+        }
+
+        main {
+            position: relative;
+            max-width: 430px;
+            margin: auto
+        }
+
+        section {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 32px
+        }
+
+        .sc {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 600;
+            line-height: 1.2
+        }
+
+        small,
+        .btn {
+            font: 500 14px 'Jost', sans-serif;
+            letter-spacing: .08em
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 1.2s ease, transform 1.2s ease
+        }
+
+        .in .fade,
+        .fade.in {
+            opacity: 1;
+            transform: none
+        }
+
+        .paper {
+            background: #FFFBF3;
+            border: 1px solid #B8955A;
+            box-shadow: 0 2px 3px rgba(59, 35, 23, .12), 0 22px 40px -18px rgba(59, 35, 23, .4);
+            padding: 44px 20px;
+            width: 100%;
+            position: relative
+        }
+
+        .paper:before {
+            content: '';
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            right: 9px;
+            bottom: 9px;
+            border: 1px solid rgba(184, 149, 90, .6);
+            pointer-events: none
+        }
+
+        .wipe,
+        .wipe>span {
+            display: block;
+            transform: translateX(-101%);
+            transition: transform 2.4s ease-in-out .6s
+        }
+
+        .wipe {
+            overflow: hidden
+        }
+
+        .wipe>span {
+            transform: translateX(101%);
+            font-size: 54px;
+            color: #8A5A3B;
+            padding: 4px
+        }
+
+        .in .wipe,
+        .in .wipe>span {
+            transform: none
+        }
+
+        .in .wipe.b,
+        .in .wipe.b>span {
+            transition-delay: 2.6s
+        }
+
+        #thread {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none
+        }
+
+        #cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 5;
+            background: #F6EFE2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s, visibility 0s 1s
+        }
+
+        #cover.gone {
+            opacity: 0;
+            visibility: hidden
+        }
+
+        #env {
+            position: relative;
+            width: 310px;
+            height: 210px;
+            margin-top: 60px;
+            border: 0;
+            background: #3B2317;
+            -webkit-perspective: 900px;
+            perspective: 900px;
+            cursor: pointer;
+            box-shadow: 0 28px 40px -20px rgba(59, 35, 23, .7)
+        }
+
+        #env>* {
+            position: absolute;
+            display: block
+        }
+
+        #card {
+            left: 14px;
+            top: 12px;
+            width: 282px;
+            height: 186px;
+            background: #FFFBF3;
+            border: 1px solid #B8955A;
+            z-index: 2;
+            padding-top: 30px;
+            color: #3B2317;
+            transition: transform 1.4s cubic-bezier(.3, .7, .2, 1) 1.4s
+        }
+
+        #pocket {
+            left: 0;
+            top: 0;
+            width: 310px;
+            height: 210px;
+            z-index: 3;
+            background: #4a2e1f;
+            background: linear-gradient(#3B2317, #3B2317);
+            -webkit-clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+            clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+            border-bottom: 2px solid #B8955A
+        }
+
+        #flap {
+            left: 0;
+            top: 0;
+            width: 310px;
+            height: 128px;
+            z-index: 4;
+            background: #8A5A3B;
+            -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 1s ease .45s
+        }
+
+        .seal {
+            left: 119px;
+            top: 92px;
+            width: 72px;
+            height: 72px;
+            z-index: 5;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #FFFBF3, #B8955A 45%, #8A5A3B);
+            font: 600 23px/72px 'Cormorant Garamond', serif;
+            color: #3B2317;
+            transition: transform .6s ease, opacity .5s ease .3s
+        }
+
+        .s1 {
+            -webkit-clip-path: polygon(0 0, 55% 0, 42% 35%, 60% 60%, 45% 100%, 0 100%);
+            clip-path: polygon(0 0, 55% 0, 42% 35%, 60% 60%, 45% 100%, 0 100%)
+        }
+
+        .s2 {
+            -webkit-clip-path: polygon(55% 0, 100% 0, 100% 100%, 45% 100%, 60% 60%, 42% 35%);
+            clip-path: polygon(55% 0, 100% 0, 100% 100%, 45% 100%, 60% 60%, 42% 35%)
+        }
+
+        .open .s1 {
+            transform: translate(-18px, 8px) rotate(-18deg);
+            opacity: 0
+        }
+
+        .open .s2 {
+            transform: translate(18px, 8px) rotate(18deg);
+            opacity: 0
+        }
+
+        .open #flap {
+            transform: rotateX(180deg)
+        }
+
+        .open #card {
+            transform: translateY(-120px)
+        }
+
+        .back #flap {
+            z-index: 1
+        }
+
+        #rib {
+            position: relative;
+            width: 100%;
+            min-height: 330px
+        }
+
+        #secret {
+            padding: 40px 20px;
+            min-height: 330px
+        }
+
+        #bands {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            border: 0;
+            background: none;
+            width: 100%;
+            cursor: pointer
+        }
+
+        .half {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            background: #F6EFE2;
+            border: 1px solid #B8955A;
+            transition: transform 1.4s cubic-bezier(.6, 0, .3, 1) .5s
+        }
+
+        .half.l {
+            left: 0
+        }
+
+        .half.r {
+            right: 0
+        }
+
+        .half:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 46%;
+            height: 30px;
+            background: linear-gradient(#8A5A3B, #3B2317 55%, #8A5A3B)
+        }
+
+        #bow {
+            position: absolute;
+            left: 50%;
+            top: 46%;
+            width: 120px;
+            height: 110px;
+            margin: -30px 0 0 -60px;
+            z-index: 2;
+            transition: transform .8s ease, opacity .6s ease .3s
+        }
+
+        #tie {
+            position: absolute;
+            bottom: 22px;
+            font-size: large;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            color: #3B2317
+        }
+
+        .untied #bow {
+            transform: translateY(60px) scale(1.3);
+            opacity: 0
+        }
+
+        .untied .l {
+            transform: translateX(-102%)
+        }
+
+        .untied .r {
+            transform: translateX(102%)
+        }
+
+        .untied #tie {
+            opacity: 0
+        }
+
+        .untied #bands {
+            pointer-events: none
+        }
+
+        #cd {
+            display: flex;
+            justify-content: center;
+            margin: 22px 0
+        }
+
+        #cd div {
+            width: 68px;
+            border-top: 1px solid #B8955A;
+            border-bottom: 1px solid #B8955A;
+            margin: 0 3px;
+            padding: 8px 0
+        }
+
+        #cd b {
+            display: block;
+            font-size: 30px
+        }
+
+        .btn {
+            display: inline-block;
+            min-height: 48px;
+            padding: 15px 26px;
+            border-radius: 30px;
+            border: 1px solid #B8955A;
+            background: #3B2317;
+            color: #FFFBF3;
+            text-decoration: none
+        }
+
+        #mus {
+            position: fixed;
+            right: 14px;
+            bottom: 14px;
+            z-index: 8;
+            width: 52px;
+            height: 52px;
+            padding: 0
+        }
+
+        #fx {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 6
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important
+            }
+
+            .scene * {
+                animation: none !important
+            }
+
+            #fx {
+                display: none
+            }
+        }
+
+        #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 7;
+            background: #3B2317;
+            color: #FFFBF3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            width: 100%;
+            font: inherit;
+            transition: opacity 1.2s, visibility 0s 1.2s
+        }
+
+        #intro.done {
+            opacity: 0;
+            visibility: hidden
+        }
+
+        #intro .draw {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: draw 2.2s ease forwards
+        }
+
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0
+            }
+        }
+
+        .rise {
+            opacity: 0;
+            animation: rise 1.4s ease forwards
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .bloom {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            animation: bloom 2.4s ease both
+        }
+
+        @keyframes bloom {
+            from {
+                opacity: 0;
+                transform: scale(.2) rotate(-90deg)
+            }
+
+            to {
+                opacity: .9;
+                transform: none
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            #intro {
+                display: none
+            }
+        }
+
+        .scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background: #F6EFE2 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20390%20844%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22390%22%20height%3D%22844%22%20fill%3D%22%23F6EFE2%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23B8955A%22%3E%3Cpath%20stroke-width%3D%222.5%22%20d%3D%22M28%20844V250Q30%20170%20100%20145Q165%20125%20195%2055Q225%20125%20290%20145Q360%20170%20362%20250V844%22/%3E%3Cpath%20d%3D%22M42%20844V255Q44%20184%20108%20158Q170%20137%20195%2084Q220%20137%20282%20158Q346%20184%20348%20255V844%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2287%22%20cy%3D%22812%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2856%2087%20812%29%22/%3E%3Cg%20transform%3D%22translate%2895%20806%29%20rotate%2817%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%222.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2243%22%20cy%3D%22827%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2830%2043%20827%29%22/%3E%3Cg%20transform%3D%22translate%2851%20821%29%20rotate%2823%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%22765%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2848%2015%20765%29%22/%3E%3Cg%20transform%3D%22translate%2823%20759%29%20rotate%2812%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2277%22%20cy%3D%22838%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2815%2077%20838%29%22/%3E%3Cg%20transform%3D%22translate%2885%20832%29%20rotate%2863%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2294%22%20cy%3D%22812%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2880%2094%20812%29%22/%3E%3Cg%20transform%3D%22translate%28102%20806%29%20rotate%2858%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%22816%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2846%2049%20816%29%22/%3E%3Cg%20transform%3D%22translate%2857%20810%29%20rotate%2810%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2275%22%20cy%3D%22797%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2887%2075%20797%29%22/%3E%3Cg%20transform%3D%22translate%2883%20791%29%20rotate%2836%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2278%22%20cy%3D%22838%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28131%2078%20838%29%22/%3E%3Cg%20transform%3D%22translate%2886%20832%29%20rotate%2821%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.9%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%22833%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28125%2095%20833%29%22/%3E%3Cg%20transform%3D%22translate%28103%20827%29%20rotate%285%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.9%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22117%22%20cy%3D%22840%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28142%20117%20840%29%22/%3E%3Cg%20transform%3D%22translate%28125%20834%29%20rotate%2843%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2283%22%20cy%3D%22794%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28148%2083%20794%29%22/%3E%3Cg%20transform%3D%22translate%2891%20788%29%20rotate%288%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2297%22%20cy%3D%22776%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28121%2097%20776%29%22/%3E%3Cg%20transform%3D%22translate%28105%20770%29%20rotate%287%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.1%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2282%22%20cy%3D%22818%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28147%2082%20818%29%22/%3E%3Cg%20transform%3D%22translate%2890%20812%29%20rotate%2836%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2278%22%20cy%3D%22767%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2888%2078%20767%29%22/%3E%3Cg%20transform%3D%22translate%2886%20761%29%20rotate%2859%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%222.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2238%22%20cy%3D%22771%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28126%2038%20771%29%22/%3E%3Cg%20transform%3D%22translate%2846%20765%29%20rotate%2827%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%222.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2279%22%20cy%3D%22833%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2863%2079%20833%29%22/%3E%3Cg%20transform%3D%22translate%2887%20827%29%20rotate%2850%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.9%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2292%22%20cy%3D%22806%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2842%2092%20806%29%22/%3E%3Cg%20transform%3D%22translate%28100%20800%29%20rotate%2851%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2253%22%20cy%3D%22749%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28110%2053%20749%29%22/%3E%3Cg%20transform%3D%22translate%2861%20743%29%20rotate%2853%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2292%22%20cy%3D%22792%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2897%2092%20792%29%22/%3E%3Cg%20transform%3D%22translate%28100%20786%29%20rotate%2819%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%228%22%20cy%3D%22822%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28168%208%20822%29%22/%3E%3Cg%20transform%3D%22translate%2816%20816%29%20rotate%281%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2242%22%20cy%3D%22776%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2867%2042%20776%29%22/%3E%3Cg%20transform%3D%22translate%2850%20770%29%20rotate%280%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%22769%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28156%2012%20769%29%22/%3E%3Cg%20transform%3D%22translate%2820%20763%29%20rotate%2816%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2256%22%20cy%3D%22790%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28158%2056%20790%29%22/%3E%3Cg%20transform%3D%22translate%2864%20784%29%20rotate%2858%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%222.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2270%22%20cy%3D%22771%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28174%2070%20771%29%22/%3E%3Cg%20transform%3D%22translate%2878%20765%29%20rotate%2850%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.9%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22330%22%20cy%3D%22833%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28162%20330%20833%29%22/%3E%3Cg%20transform%3D%22translate%28338%20827%29%20rotate%287%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.9%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22362%22%20cy%3D%22718%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28112%20362%20718%29%22/%3E%3Cg%20transform%3D%22translate%28370%20712%29%20rotate%2814%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22341%22%20cy%3D%22838%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%280%20341%20838%29%22/%3E%3Cg%20transform%3D%22translate%28349%20832%29%20rotate%2868%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22376%22%20cy%3D%22794%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%286%20376%20794%29%22/%3E%3Cg%20transform%3D%22translate%28384%20788%29%20rotate%2826%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.1%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22306%22%20cy%3D%22832%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2864%20306%20832%29%22/%3E%3Cg%20transform%3D%22translate%28314%20826%29%20rotate%2846%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22326%22%20cy%3D%22833%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28124%20326%20833%29%22/%3E%3Cg%20transform%3D%22translate%28334%20827%29%20rotate%2861%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22326%22%20cy%3D%22835%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2826%20326%20835%29%22/%3E%3Cg%20transform%3D%22translate%28334%20829%29%20rotate%2833%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22329%22%20cy%3D%22774%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28132%20329%20774%29%22/%3E%3Cg%20transform%3D%22translate%28337%20768%29%20rotate%2826%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%222.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22271%22%20cy%3D%22815%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2837%20271%20815%29%22/%3E%3Cg%20transform%3D%22translate%28279%20809%29%20rotate%2867%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%222.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22354%22%20cy%3D%22766%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2823%20354%20766%29%22/%3E%3Cg%20transform%3D%22translate%28362%20760%29%20rotate%2866%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-12%22%20rx%3D%226.0%22%20ry%3D%2212%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22346%22%20cy%3D%22825%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2857%20346%20825%29%22/%3E%3Cg%20transform%3D%22translate%28354%20819%29%20rotate%2828%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-13%22%20rx%3D%226.5%22%20ry%3D%2213%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22319%22%20cy%3D%22770%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2849%20319%20770%29%22/%3E%3Cg%20transform%3D%22translate%28327%20764%29%20rotate%2851%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-11%22%20rx%3D%225.5%22%20ry%3D%2211%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22307%22%20cy%3D%22825%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28132%20307%20825%29%22/%3E%3Cg%20transform%3D%22translate%28315%20819%29%20rotate%2845%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22310%22%20cy%3D%22759%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2871%20310%20759%29%22/%3E%3Cg%20transform%3D%22translate%28318%20753%29%20rotate%2833%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22369%22%20cy%3D%22763%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2888%20369%20763%29%22/%3E%3Cg%20transform%3D%22translate%28377%20757%29%20rotate%2844%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22292%22%20cy%3D%22818%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2856%20292%20818%29%22/%3E%3Cg%20transform%3D%22translate%28300%20812%29%20rotate%2829%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.1%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22343%22%20cy%3D%22806%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28123%20343%20806%29%22/%3E%3Cg%20transform%3D%22translate%28351%20800%29%20rotate%2861%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%224.0%22%20ry%3D%228%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%222.8%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22302%22%20cy%3D%22817%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28164%20302%20817%29%22/%3E%3Cg%20transform%3D%22translate%28310%20811%29%20rotate%2815%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.1%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22305%22%20cy%3D%22780%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2851%20305%20780%29%22/%3E%3Cg%20transform%3D%22translate%28313%20774%29%20rotate%2822%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-15%22%20rx%3D%227.5%22%20ry%3D%2215%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22351%22%20cy%3D%22769%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2822%20351%20769%29%22/%3E%3Cg%20transform%3D%22translate%28359%20763%29%20rotate%2859%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-14%22%20rx%3D%227.0%22%20ry%3D%2214%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224.9%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22355%22%20cy%3D%22729%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%2840%20355%20729%29%22/%3E%3Cg%20transform%3D%22translate%28363%20723%29%20rotate%2816%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22388%22%20cy%3D%22756%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28119%20388%20756%29%22/%3E%3Cg%20transform%3D%22translate%28396%20750%29%20rotate%2860%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22337%22%20cy%3D%22806%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28140%20337%20806%29%22/%3E%3Cg%20transform%3D%22translate%28345%20800%29%20rotate%282%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-10%22%20rx%3D%225.0%22%20ry%3D%2210%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.5%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22389%22%20cy%3D%22699%22%20rx%3D%2222%22%20ry%3D%228%22%20fill%3D%22%238A5A3B%22%20opacity%3D%22.55%22%20transform%3D%22rotate%28166%20389%20699%29%22/%3E%3Cg%20transform%3D%22translate%28397%20693%29%20rotate%2867%29%22%20fill%3D%22%23FFFBF3%22%20stroke%3D%22%23B8955A%22%20stroke-width%3D%22.8%22%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%224.5%22%20ry%3D%229%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%223.1%22%20fill%3D%22%23B8955A%22/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat
+        }
+
+        #nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 4;
+            display: flex;
+            justify-content: center;
+            background: #FFFBF3;
+            border-top: 1px solid #B8955A;
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px))
+        }
+
+        #nav button {
+            flex: 1;
+            max-width: 100px;
+            min-height: 54px;
+            border: 0;
+            background: none;
+            color: #3B2317;
+            font: 500 12px 'Jost', sans-serif
+        }
+
+        #nav svg {
+            display: block;
+            width: 22px;
+            height: 22px;
+            margin: 0 auto 4px;
+            fill: none;
+            stroke: #8A5A3B;
+            stroke-width: 1.6
+        }
+
+        #mus {
+            bottom: calc(82px + env(safe-area-inset-bottom, 0px))
+        }
+
+        main {
+            padding-bottom: 70px
+        }
+
+        #gp:empty,
+        #bp:empty {
+            display: none
+        }
+
+        .wipe>span.sc {
+            font: 600 58px/1.35 'Dancing Script', cursive;
+            color: #3B2317
+        }
+
+        #gp,
+        #bp {
+            white-space: pre-line;
+            font-size: 19px
+        }
+
+        .heart {
+            left: 119px;
+            top: 92px;
+            z-index: 5;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #FFFBF3, #B8955A 45%, #8A5A3B);
+            transition: opacity .9s ease, transform .9s ease
+        }
+
+        .heart b {
+            display: block;
+            font: 600 23px/72px 'Cormorant Garamond', serif;
+            color: #3B2317
+        }
+
+        .open .heart {
+            opacity: 0;
+            transform: scale(1.18)
+        }
+
+        .tile {
+            flex: 1;
+            max-width: 100px;
+            margin: 0 5px;
+            padding: 20px 0;
+            background: #FFFBF3;
+            border: 1px solid #B8955A;
+            border-radius: 60px 60px 8px 8px
+        }
+
+        .tile b {
+            display: block;
+            font-size: 32px
+        }
+
+        #cover>*:not(.scene) {
+            position: relative;
+            z-index: 1
+        }
+
+        main {
+            z-index: 1
+        }
+
+        .glow {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFFBF3, rgba(255, 251, 243, 0) 68%);
+            top: -80px;
+            left: -160px;
+            animation: drift 9s ease-in-out infinite alternate
+        }
+
+        .glow+.glow {
+            top: 45%;
+            left: 40%;
+            animation-delay: -5s
+        }
+
+        @keyframes drift {
+            to {
+                transform: translate(120px, 70px) scale(1.25)
+            }
+        }
+
+        .hang {
+            position: absolute;
+            top: 0;
+            width: 24px;
+            transform-origin: 50% 0;
+            animation: sway 4s ease-in-out infinite alternate
+        }
+
+        @keyframes sway {
+            from {
+                transform: rotate(-5deg)
+            }
+
+            to {
+                transform: rotate(5deg)
+            }
+        }
+
+        .hang i {
+            display: block;
+            margin: auto;
+            width: 2px;
+            background: repeating-linear-gradient(#FFFBF3 0 10px, #B8955A 10px 14px, #8A5A3B 14px 22px)
+        }
+
+        .hang i+i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #FFFBF3;
+            border: 1px solid #B8955A
+        }
+
+        .hang b {
+            display: block;
+            width: 22px;
+            height: 34px;
+            margin: auto;
+            border-radius: 6px 6px 12px 12px;
+            background: #B8955A;
+            border: 3px solid #3B2317;
+            box-shadow: 0 0 22px 8px rgba(184, 149, 90, .55);
+            animation: flick 2s ease-in-out infinite alternate
+        }
+
+        @keyframes flick {
+            to {
+                box-shadow: 0 0 34px 14px rgba(184, 149, 90, .7)
+            }
+        }
+
+        #day {
+            align-self: center;
+            background: #3B2317;
+            color: #FFFBF3;
+            border: 2px solid #B8955A;
+            border-radius: 40px;
+            padding: 8px 30px;
+            margin: 0 auto 14px;
+            display: table;
+            font: 600 24px "Jost", sans-serif;
+            letter-spacing: .2em;
+            text-transform: uppercase
+        }
+    </style>
+</head>
+
+<body class="lock">
+    <button id="intro" aria-label="Skip the opening"><svg class="bloom" style="top:-20px;left:-25px"
+            viewBox="-50 -50 100 100" fill="#FFFBF3">
+            <g id="j">
+                <ellipse cy="-24" rx="11" ry="23" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(72)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(144)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(216)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(288)" />
+            </g>
+            <circle r="7" fill="#B8955A" />
+        </svg><svg class="bloom" style="top:40px;right:-35px;animation-delay:.4s" viewBox="-50 -50 100 100"
+            fill="#FFFBF3">
+            <g id="j">
+                <ellipse cy="-24" rx="11" ry="23" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(72)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(144)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(216)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(288)" />
+            </g>
+            <circle r="7" fill="#B8955A" />
+        </svg><svg class="bloom" style="bottom:30px;left:-30px;animation-delay:.8s" viewBox="-50 -50 100 100"
+            fill="#FFFBF3">
+            <g id="j">
+                <ellipse cy="-24" rx="11" ry="23" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(72)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(144)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(216)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(288)" />
+            </g>
+            <circle r="7" fill="#B8955A" />
+        </svg><svg class="bloom" style="bottom:-20px;right:-10px;animation-delay:1.2s" viewBox="-50 -50 100 100"
+            fill="#FFFBF3">
+            <g id="j">
+                <ellipse cy="-24" rx="11" ry="23" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(72)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(144)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(216)" />
+                <ellipse cy="-24" rx="11" ry="23" transform="rotate(288)" />
+            </g>
+            <circle r="7" fill="#B8955A" />
+        </svg><svg width="200" height="200" viewBox="0 0 200 200" fill="none" stroke="#B8955A" stroke-width="2">
+            <path class="draw" d="M115 30a72 72 0 1 0 55 110A60 60 0 0 1 115 30z" />
+            <path class="draw" d="M140 62l6 15 16 1-12 11 4 16-14-9-14 9 4-16-12-11 16-1z" />
+        </svg><span class="sc rise" style="font-size:52px;animation-delay:1.4s">Nikah Ceremony</span><span class="rise"
+            style="animation-delay:2.2s">a celebration of love and duas</span></button>
+    <div id="cover"><button id="env" aria-label="Open the envelope"><span id="card"><span class="sc"
+                    style="font-size:40px">Nikah</span></span><span id="pocket"></span><span id="flap"></span><span
+                class="heart"><b></b></span></button>
+        <p style="margin-top:40px"><h2>Tap the seal to open</h3></p>
+    </div>
+    <main>
+        <svg id="thread" preserveAspectRatio="none" viewBox="0 0 100 1000" aria-hidden="true">
+            <path id="path" fill="none" stroke="#B8955A" stroke-width="1.5" vector-effect="non-scaling-stroke"
+                d="M50 0C110 110 -6 200 6 330S104 500 94 640 0 790 50 1000" />
+        </svg>
+        <section id="s0">
+            <div class="paper fade">
+                <p lang="ar" dir="rtl" style="font:400 30px/2 Amiri,serif">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p>In the name of Allah, the Most Gracious, the Most Merciful</p>
+                <div style="margin:22px 0;padding:16px 0;border-top:1px solid #B8955A;border-bottom:1px solid #B8955A">
+                    <p lang="ar" dir="rtl" style="font:400 32px/1.9 Amiri,serif">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
+                    <p><i>“And We have created you in pairs.”</i></p>
+                    <p><small>Surah An-Naba [78:8] ~ Al Qur’an</small></p>
+                </div>
+                <p class="wipe"><span class="sc" id="gn"></span></p>
+                <p id="gp"></p>
+                <p class="sc" style="font-size:44px;color:#B8955A">&amp;</p>
+                <p class="wipe b"><span class="sc" id="bn"></span></p>
+                <p id="bp"></p>
+                <p style="margin-top:28px;font-size:23px"><i>With hearts full of gratitude to Allah, we warmly invite
+                        you to grace the Dawat-e-Walima of our children.</i></p>
+                <p class="sc" style="font-size:32px;color:#8A5A3B;margin-top:14px">We eagerly await the joy of welcoming
+                    you</p>
+            </div>
+        </section>
+        <section id="s2">
+            <h2 class="fade" style="font-size:40px;margin-bottom:26px">Save the date</h2>
+            <div class="fade" id="rib">
+                <div class="paper" id="secret">
+                    <p id="day"></p>
+                    <p class="sc" style="font-size:46px;color:#8A5A3B" id="date"></p>
+                    <p style="color:#8A5A3B;font-size:24px">7 Sha’ban 1448 AH</p>
+                    <p id="time" style="white-space:pre-line;margin-top:14px"></p>
+                </div>
+                <button id="bands" aria-label="Untie the ribbon"><span class="half l"></span><span
+                        class="half r"></span><svg id="bow" viewBox="0 0 120 110" fill="#8A5A3B" stroke="#3B2317"
+                        stroke-width="2">
+                        <path
+                            d="M60 35C30 0 0 10 8 35s35 10 52 0zM60 35c30-35 60-25 52 0s-35 10-52 0zM54 40L30 100l16-8 8 12 10-62zM66 40l24 60-16-8-8 12-10-62z" />
+                        <circle cx="60" cy="37" r="11" />
+                    </svg><small id="tie">Tap to see the date</small></button>
+            </div>
+            <div class="fade">
+                <div id="cd"></div><a class="btn" id="cal" target="_blank" rel="noopener">Add to calendar</a>
+            </div>
+        </section>
+        <section id="s3">
+            <h2 class="fade" style="font-size:40px;margin-bottom:24px">Join us here</h2>
+            <a class="paper fade" id="map" target="_blank" rel="noopener"
+                style="display:block;color:#3B2317;text-decoration:none;padding:20px"><svg viewBox="0 0 300 200"
+                    width="100%" aria-hidden="true">
+                    <rect width="300" height="200" fill="#F6EFE2" />
+                    <path d="M0 55L300 80M0 160L300 130M70 0L100 200M225 0L200 200" stroke="#FFFBF3" stroke-width="14"
+                        fill="none" />
+                    <path d="M30 180C80 110 120 180 150 108" stroke="#8A5A3B" stroke-width="2.5" stroke-dasharray="7 6"
+                        fill="none" />
+                    <circle cx="30" cy="180" r="6" fill="#B8955A" />
+                    <path d="M150 110c-30-32-18-56 0-56s30 24 0 56z" fill="#3B2317" />
+                    <circle cx="150" cy="75" r="7" fill="#FFFBF3" />
+                </svg>
+                <p class="sc" style="font-size:36px" id="vn"></p><small>Tap to open in Google Maps</small>
+            </a>
+            <p class="fade" id="va" style="margin:22px 0 14px"></p><button class="btn fade" id="copy">Copy
+                address</button>
+        </section>
+    </main>
+    <nav id="nav">
+    <button data-s="s0">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 11l9-8 9 8M6 9v12h12V9" />
+        </svg>
+        Home
+    </button>
+
+    <button data-s="s2">
+        <svg viewBox="0 0 24 24">
+            <path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5" />
+        </svg>
+        Date
+    </button>
+
+    <button data-s="s3">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 22s-7-8-7-13a7 7 0 0 1 14 0c0 5-7 13-7 13zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+        </svg>
+        Location
+    </button>
+</nav>
+
+<canvas id="fx"></canvas>
+
+<button id="mus" class="btn" aria-label="Music">♪</button>
+    <script>
+        // ===== EDIT YOUR DETAILS HERE ===== 'Daughter of\nMr. Noor Mohd Shaikh & Mrs. Shabana Shaikh
+        var C = {
+            initials: 'S·N', gn: 'Sameera', gp: 'Daughter of\nMr. Noor Mohammed & Mrs. Shabana Shaikh', bn: 'Naufil', bp: 'Son of\nMr. Mujahid & Mrs. Zulekha Shaikh',
+            start: '2027-01-17T19:00:00+05:30', day: 'Sunday', date: '15 January 2027', time: 'After Namaz-e-Maghrib, 7:30 PM onwards', venue: 'JP Resort Lawns',
+            venueName: 'JP Resort Lawns', address: 'Opp. Memon Masjid, Valipeer Road, Kalyan (W) - 421301', maps: 'https://maps.app.goo.gl/cXDSTgPc4skSMowA6',
+            song: 'nasheed.mp3'
+        };
+        // ==================================
+        var $ = function (s) { return document.querySelector(s) }, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+        ['gn', 'gp', 'bn', 'bp', 'day', 'date', 'time'].forEach(function (k) { $('#' + k).textContent = C[k] });
+        $('.heart b').textContent = C.initials;
+        var noise = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence baseFrequency=".8" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .09 0 0 0 .12 0"/></filter><rect width="160" height="160" filter="url(#n)"/></svg>';
+        document.body.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(noise) + '")';
+        $('#env').onclick = function () {
+            var c = $('#cover'); this.onclick = null; c.classList.add('open'); music(true);
+            setTimeout(function () { c.classList.add('back') }, calm ? 0 : 1100);
+            setTimeout(function () { c.classList.add('gone'); document.body.classList.remove('lock'); watch() }, calm ? 0 : 3200)
+        };
+        function watch() {
+            var els = document.querySelectorAll('.fade');
+            if (!window.IntersectionObserver) { els.forEach(function (e) { e.classList.add('in') }); return }
+            var o = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target) } }) }, { threshold: .2 }); els.forEach(function (e) { o.observe(e) })
+        }
+        var p = $('#path'), len = 3000, shown = 0, running = false;
+        p.style.strokeDasharray = len;
+        function thread() {
+            var h = document.documentElement.scrollHeight, goal = Math.min(1, (window.pageYOffset + innerHeight * .8) / h);
+            shown += (goal - shown) * (calm ? 1 : .08);
+            var total = p.getTotalLength(), box = $('#thread').getBoundingClientRect(), k = Math.max(box.width / 100, box.height / 1000); len = total * k * 1.3; p.style.strokeDasharray = len; p.style.strokeDashoffset = len * (1 - shown);
+            if (Math.abs(goal - shown) > .001) requestAnimationFrame(thread); else running = false
+        }
+        function kick() { if (!running) { running = true; requestAnimationFrame(thread) } }
+        addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
+        $('#vn').textContent = C.venueName; $('#va').textContent = C.address; $('#map').href = C.maps;
+        $('#copy').onclick = function () { var b = this, fail = function () { b.textContent = 'Press and hold the address to copy' }; if (!navigator.clipboard) return fail(); navigator.clipboard.writeText(C.venueName + ', ' + C.address).then(function () { b.textContent = 'Address copied' }, fail) };
+        var intro = $('#intro'); function endIntro() { intro.classList.add('done') } intro.onclick = endIntro; setTimeout(endIntro, 4600);
+        document.querySelectorAll('#nav button').forEach(function (b) { b.onclick = function () { document.getElementById(b.getAttribute('data-s')).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) } });
+        $('#bands').onclick = function () { $('#rib').classList.add('untied') };
+        var sc = document.createElement('div'); sc.className = 'scene'; sc.innerHTML = '<div class="glow"></div><div class="glow"></div>' + [[5, 190], [15, 110], [81, 130], [91, 200]].map(function (p, i) { return '<div class="hang" style="left:' + p[0] + '%;animation-delay:-' + i + 's"><i style="height:' + p[1] + 'px"></i>' + (i % 3 ? '<i></i>' : '<b></b>') + '</div>' }).join('');
+        document.body.insertBefore(sc, document.body.firstChild); var sc2 = sc.cloneNode(true); sc2.style.position = 'absolute'; $('#cover').insertBefore(sc2, $('#cover').firstChild);
+        var when = new Date(C.start); function iso(d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, '') }
+        $('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Naufil Weds Sameera: Dawat-e-Walima') + '&dates=20270117T133000Z/20270117T163000Z&location=' + encodeURIComponent(C.venueName + ', ' + C.address);
+        function tick() { var s = Math.max(0, Math.floor((when - Date.now()) / 1000)); $('#cd').innerHTML = [['days', 86400], ['hours', 3600], ['mins', 60], ['secs', 1]].map(function (u) { var v = Math.floor(s / u[1]); s %= u[1]; return '<div><b>' + v + '</b><small>' + u[0] + '</small></div>' }).join('') }
+        tick(); setInterval(tick, 1000);
+        var cv = $('#fx'), x = cv.getContext('2d'), P = [];
+        function size() { cv.width = innerWidth; cv.height = innerHeight } size(); addEventListener('resize', size);
+        for (var i = 0; i < 14; i++)P.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, a: Math.random() * 6, v: .25 + Math.random() * .4 });
+        function draw() { x.clearRect(0, 0, cv.width, cv.height); x.fillStyle = '#FFFBF3'; x.strokeStyle = 'rgba(184,149,90,.6)'; P.forEach(function (q) { q.a += .012; q.x += Math.sin(q.a) * .4; q.y += q.v; if (q.y > cv.height + 10) { q.y = -10; q.x = Math.random() * cv.width } x.beginPath(); x.ellipse(q.x, q.y, 7, 3.5, q.a, 0, 7); x.fill(); x.stroke() }); requestAnimationFrame(draw) }
+        if (!calm) draw();
+        var song = new Audio(C.song), playing = false; song.loop = true;
+        function music(on) {
+            playing = on; $('#mus').textContent = on ? '❚❚' : '♪'; if (!on) { song.pause(); return }
+            var q = song.play(); if (q) q.catch(function () { playing = false; $('#mus').textContent = '♪' })
+        }
+        $('#mus').onclick = function () { music(!playing) };
+    </script>
+</body>
+
+</html>
