@@ -752,7 +752,7 @@
                 <p>In the name of Allah, the Most Gracious, the Most Merciful</p>
                 <div style="margin:22px 0;padding:16px 0;border-top:1px solid #B8955A;border-bottom:1px solid #B8955A">
                     <p lang="ar" dir="rtl" style="font:400 32px/1.9 Amiri,serif">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
-                    <p><i>“And We have created you in pairs.”</i></p>
+                    <p><i>“And We created you in pairs.”</i></p>
                     <p><small>Surah An-Naba [78:8] ~ Al Qur’an</small></p>
                 </div>
                 <p class="wipe"><span class="sc" id="gn"></span></p>
@@ -839,7 +839,7 @@
         var C = {
             initials: 'S·N', gn: 'Sameera', gp: 'Daughter of\nMr. Noor Mohammed & Mrs. Shabana Shaikh', bn: 'Naufil', bp: 'Son of\nMr. Mujahid & Mrs. Zulekha Shaikh',
             start: '2027-01-17T19:00:00+05:30', day: 'Friday', date: '15 January 2027', time: 'After Namaz-e-Maghrib, 7:30 PM onwards', venue: 'JP Resort Lawns',
-            venueName: 'JP Resort Lawns', address: 'Opp. Memon Masjid, Valipeer Road, Kalyan (W) - 421301', maps: 'https://maps.app.goo.gl/cXDSTgPc4skSMowA6',
+            start: '2027-01-15T19:30:00+05:30', address: 'Opp. Memon Masjid, Valipeer Road, Kalyan (W) - 421301', maps: 'https://maps.app.goo.gl/cXDSTgPc4skSMowA6',
             song: 'nasheed.mp3'
         };
         // ==================================
@@ -876,7 +876,7 @@
         var sc = document.createElement('div'); sc.className = 'scene'; sc.innerHTML = '<div class="glow"></div><div class="glow"></div>' + [[5, 190], [15, 110], [81, 130], [91, 200]].map(function (p, i) { return '<div class="hang" style="left:' + p[0] + '%;animation-delay:-' + i + 's"><i style="height:' + p[1] + 'px"></i>' + (i % 3 ? '<i></i>' : '<b></b>') + '</div>' }).join('');
         document.body.insertBefore(sc, document.body.firstChild); var sc2 = sc.cloneNode(true); sc2.style.position = 'absolute'; $('#cover').insertBefore(sc2, $('#cover').firstChild);
         var when = new Date(C.start); function iso(d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, '') }
-        $('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Naufil Weds Sameera: Dawat-e-Walima') + '&dates=20270117T133000Z/20270117T163000Z&location=' + encodeURIComponent(C.venueName + ', ' + C.address);
+        $('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Naufil Weds Sameera: Dawat-e-Walima') + '&dates=20270115T140000Z/20270115T170000Z&location=' + encodeURIComponent(C.venueName + ', ' + C.address);
         function tick() { var s = Math.max(0, Math.floor((when - Date.now()) / 1000)); $('#cd').innerHTML = [['days', 86400], ['hours', 3600], ['mins', 60], ['secs', 1]].map(function (u) { var v = Math.floor(s / u[1]); s %= u[1]; return '<div><b>' + v + '</b><small>' + u[0] + '</small></div>' }).join('') }
         tick(); setInterval(tick, 1000);
         var cv = $('#fx'), x = cv.getContext('2d'), P = [];
