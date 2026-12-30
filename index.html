@@ -833,6 +833,7 @@
 <canvas id="fx"></canvas>
 
 <button id="mus" class="btn" aria-label="Music">♪</button>
+<div id="yt-player"></div>
     <script>
         // ===== EDIT YOUR DETAILS HERE ===== 'Daughter of\nMr. Noor Mohd Shaikh & Mrs. Shabana Shaikh
         var C = {
@@ -883,12 +884,45 @@
         for (var i = 0; i < 14; i++)P.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, a: Math.random() * 6, v: .25 + Math.random() * .4 });
         function draw() { x.clearRect(0, 0, cv.width, cv.height); x.fillStyle = '#FFFBF3'; x.strokeStyle = 'rgba(184,149,90,.6)'; P.forEach(function (q) { q.a += .012; q.x += Math.sin(q.a) * .4; q.y += q.v; if (q.y > cv.height + 10) { q.y = -10; q.x = Math.random() * cv.width } x.beginPath(); x.ellipse(q.x, q.y, 7, 3.5, q.a, 0, 7); x.fill(); x.stroke() }); requestAnimationFrame(draw) }
         if (!calm) draw();
-        var song = new Audio(C.song), playing = false; song.loop = true;
-        function music(on) {
-            playing = on; $('#mus').textContent = on ? '❚❚' : '♪'; if (!on) { song.pause(); return }
-            var q = song.play(); if (q) q.catch(function () { playing = false; $('#mus').textContent = '♪' })
+        
+var player, playing = false, ready = false;
+
+var tag = document.createElement('script');
+tag.src = 'https://www.youtube.com/iframe_api';
+document.body.appendChild(tag);
+
+window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('yt-player', {
+        height: '200',
+        width: '200',
+        videoId: 'ivrumxRUz_Y',
+        playerVars: { playsinline: 1 },
+        events: {
+            onReady: function () {
+                ready = true;
+            }
         }
-        $('#mus').onclick = function () { music(!playing) };
+    });
+};
+
+function music(on) {
+    if (!ready) return;
+
+    if (on) {
+        player.playVideo();
+        playing = true;
+        $('#mus').textContent = '❚❚';
+    } else {
+        player.pauseVideo();
+        playing = false;
+        $('#mus').textContent = '♪';
+    }
+}
+
+$('#mus').onclick = function () {
+    music(!playing);
+};
+
     </script>
 </body>
 
